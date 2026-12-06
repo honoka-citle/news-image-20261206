@@ -1,6 +1,8 @@
 # news-image-20261206 — The World in One Page
 
-[![make.fun bounty](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun/bounty/news-image-20261206)
+[![make.fun bounty](https://make.fun/badge/news-image-20261206.svg)](https://make.fun/bounty/news-image-20261206)
+[![Rank](https://make.fun/badge/news-image-20261206/honoka-citle/news-image-20261206/rank.svg)](https://make.fun/bounty/news-image-20261206)
+[![Reward](https://make.fun/badge/news-image-20261206/honoka-citle/news-image-20261206/reward.svg)](https://make.fun/bounty/news-image-20261206)
 
 Entry for the make.fun daily bounty
 [Sum up 6 December's world news in one image](https://make.fun/bounty/news-image-20261206)
