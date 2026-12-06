@@ -1,20 +1,28 @@
-// news-image-20261206 — entry program (Node 22, standard library only).
+// Evening edition of the 6 December 2026 news-image entry.
 //
-// It places the pre-drawn front page for Sunday 6 December 2026 at the
-// output path the grader expects. The picture itself is drawn by a
-// separate build step and shipped in this repository as entry.png, so
-// running this program twice always yields the same bytes.
-import { copyFileSync, mkdirSync, statSync } from "node:fs";
+// What this program does is deliberately small: the front page was
+// already rendered by the build script and committed to this repo as
+// entry.png, and all this file does is hand that exact file to the
+// grader. Nothing is generated, fetched, or re-drawn at run time, so
+// the bytes that come out are always the bytes that went in.
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const here = dirname(fileURLToPath(import.meta.url));
-const source = join(here, "entry.png");
-// The contest caps the image at 1 MiB; refuse to ship anything larger.
-const bytes = statSync(source).size;
-if (bytes > 1048576) {
-  throw new Error(`entry.png is ${bytes} bytes, over the 1 MiB limit`);
+// One mebibyte is the largest image the contest accepts.
+const MAX_BYTES = 1024 * 1024;
+
+function run() {
+  const repoRoot = dirname(fileURLToPath(import.meta.url));
+  const picture = readFileSync(join(repoRoot, "entry.png"));
+  if (picture.length > MAX_BYTES) {
+    throw new Error(
+      `entry.png is ${picture.length} bytes, above the 1 MiB cap`,
+    );
+  }
+  const destination = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  mkdirSync(destination, { recursive: true });
+  writeFileSync(join(destination, "entry.png"), picture);
 }
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-copyFileSync(source, join(outDir, "entry.png"));
+
+run();
